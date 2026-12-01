@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Archivio — Accademia del Ventiquattro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a2118;--paper:#f3ead8;--paper2:#ebdfc6;--line:#b9a681;--accent:#7a1f1f;--muted:#6d5d48}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#2b2119;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.5;min-height:100vh;
+ background-image:radial-gradient(ellipse at top,#3a2c20 0%,#1d1611 70%);}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+.book{background:var(--paper);border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.55),inset 0 0 80px rgba(120,90,40,.18);padding:26px 22px 30px;position:relative;
+ background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 2px,transparent 2px 4px);}
+.book:before{content:'';position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none;border-radius:2px}
+header{text-align:center;margin-bottom:10px}
+header svg{width:84px;height:84px}
+h1{font-family:Cinzel,serif;font-weight:600;font-size:20px;letter-spacing:4px;margin:8px 0 2px}
+.sub{font-style:italic;color:var(--muted);font-size:16px}
+.orn{text-align:center;color:var(--line);letter-spacing:10px;margin:10px 0}
+.note{background:var(--paper2);border-left:3px solid var(--accent);padding:12px 14px;margin:14px 0;font-size:18px}
+.note .sig{text-align:right;font-style:italic}
+nav{display:flex;gap:8px;justify-content:center;margin:14px 0 8px}
+nav button{font-family:Cinzel,serif;font-size:12px;letter-spacing:2px;background:transparent;border:1px solid var(--ink);color:var(--ink);padding:7px 12px;border-radius:2px;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cell{aspect-ratio:1;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Cinzel,serif;font-size:17px;cursor:pointer;background:rgba(255,255,255,.25);position:relative;user-select:none}
+.cell small{font-family:'Cormorant Garamond';font-size:12px;color:var(--muted);letter-spacing:1px}
+.cell.lock{opacity:.38;cursor:default}
+.cell.done{background:var(--ink);color:var(--paper)} .cell.done small{color:#d7c7a6}
+.cell.open{border:2px solid var(--accent);color:var(--accent)}
+.panel{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.panel h2{font-family:Cinzel,serif;font-size:17px;letter-spacing:3px;text-align:center;margin:0 0 10px}
+input[type=text]{width:100%;font-family:Cinzel,serif;font-size:20px;letter-spacing:3px;text-transform:uppercase;padding:11px 12px;border:1px solid var(--ink);background:#fbf6ea;color:var(--ink);border-radius:2px;text-align:center}
+.btn{display:block;width:100%;margin-top:10px;font-family:Cinzel,serif;letter-spacing:3px;font-size:14px;padding:12px;background:var(--accent);color:#f8efe0;border:none;border-radius:2px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn:disabled{opacity:.5}
+.hints{display:flex;gap:6px;margin-top:12px}
+.hints button{flex:1;font-family:'Cormorant Garamond';font-size:15px;background:transparent;border:1px dashed var(--muted);color:var(--muted);padding:7px 4px;cursor:pointer;border-radius:2px}
+.hints button:disabled{opacity:.35}
+.hint{font-style:italic;font-size:17px;margin-top:8px;padding:8px 10px;border-left:2px solid var(--muted)}
+.err{color:var(--accent);text-align:center;font-style:italic;margin-top:8px;min-height:24px}
+.msg{background:#fffaf0;border:1px solid var(--line);padding:14px;margin-top:12px;font-size:18px}
+.seggio{display:inline-block;font-family:Cinzel,serif;font-weight:600;border:2px solid var(--ink);padding:2px 10px;letter-spacing:2px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+th{font-family:Cinzel,serif;font-size:12px;letter-spacing:2px;font-weight:400}
+td:first-child{font-family:Cinzel,serif;width:52px}
+footer{text-align:center;margin-top:22px;font-size:13px;color:#a89478;letter-spacing:1px}
+footer .log{font-family:Cinzel,serif;font-size:10px;letter-spacing:2px;opacity:.8}
+.small{font-size:15px;color:var(--muted)}
+textarea{width:100%;font-family:monospace;font-size:12px;height:70px;background:#fbf6ea;border:1px solid var(--line)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #f8efe0;border-top-color:transparent;border-radius:50%;animation:r 0.8s linear infinite;vertical-align:-2px}
+@keyframes r{to{transform:rotate(360deg)}}
+.fade{animation:f .7s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="book" id="book">
+  <header>
+   <svg viewBox="0 0 100 100"><defs><path id="cc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+    <g fill="none" stroke="#2a2118"><circle cx="50" cy="50" r="48" stroke-width="1.6"/><circle cx="50" cy="50" r="45" stroke-width=".5"/><circle cx="50" cy="50" r="30" stroke-width=".8"/>
+    <text font-family="Cinzel" font-size="7.2" letter-spacing="1.3" fill="#2a2118" stroke="none"><textPath href="#cc">ACCADEMIA DEL VENTIQUATTRO · MDLXXI ·</textPath></text>
+    <path d="M50,31 L51.6,36 L56.5,36 L52.5,39 L54,44 L50,41 L46,44 L47.5,39 L43.5,36 L48.4,36 Z" fill="#2a2118" stroke="none"/>
+    <text x="50" y="58" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="14" fill="#2a2118" stroke="none">XXIV</text>
+    <path d="M36,63 L64,63" stroke-width=".7"/></g></svg>
+   <h1>ARCHIVIO</h1>
+   <div class="sub">Accademia del Ventiquattro — Sezione della Candidata</div>
+  </header>
+  <div class="orn">❦ ✦ ❦</div>
+  <nav><button id="tP" class="on">Le Prove</button><button id="tT">La Tavola</button><button id="tS">Salvataggio</button></nav>
+  <div id="view"></div>
+ </div>
+ <footer>
+  <div class="log">REGISTRO ACCESSI ATTIVO — A CURA DELL'ARCHIVISTA</div>
+  <div>Castilionis ad Lacum · MMXXVI</div>
+ </footer>
+</div>
+<script>
+const PROVE=[{"n": 1, "r": "I", "s": "TcMOMsIsj9+5UkEppDzN/g==", "h": "95827ec9457abf799e965fe61a14e6ea752eee99af91465b95341b2e9567e53a", "iv": "3ZmIxg7sLyHndKGD", "c": "cDxnShwzxr9/qTmxnMwU+WjaZ2bf2T+rmdWbgBfpmZ6bUGeZ3GWBlMQBDcKafTcSeW3jIqgyBlsK0+rUDK3hhwQW7CI0s9vSC9WHxyCFTtgzCawF+oX/LlWIsLWNZ/l2D/hVnHr8eIxyG+vTql5Ag2JTLuVNUSQE+KjE0Y25QHEa+zWCSkFyCEAIaUMwedTe+MV6MlHaOQjzniqJf1j7M+11Krof2ZCsFsJkcLCDp358LM+Wc3f0FcFjoafDt64Ze1UGmKEk8TTQFeFJYHIGwLXFbxLu5mQpRYfbdb7kNxKpDqblSd2nbt3bdILMiUl6zDYuLFe7PhRHcyeZPzVdeefy+NwaA2Pnklsq+36HAVleaCfU8nJ+3yovU7p3sWqqq6IxgQwuCy2GpnqkZQibtoMcvk847E2FiRC69K7uYN/GCn0VPB4ITuaWG11U8kfux6hd8oAHFR/VAj8/yc6fbt5S0rb39/UPSeOtTloO3XsEvii+rWVJanSx+g==", "hints": ["KF4UI1NGDlxRQUJVE15VQVZdQV5RBlVdQVcUBVsUAlpdAERdTxJ4BBJYBFVTCBJHDlxbQVxRDV5bQWFAAEZBFV0aQX5RQVFcCFNCCBJHDlxbQVFdooAUAlpRQV1TD1sUDVdTBlcUEV1GFVMUAl1aQUH3yBw=", "LVMUAlpdAERRQVZdQV1TD1sUAEBACFFbDV0UopoUCF4UEkdbQVxBDFdGDhwUNEFVDV0UEVdGQVFbD0ZVE1cUBVdaFUBbQVtYQUZREkZbQVZRDV4TAEBACFFbDV0UEkZREkFbTw==", "IEBACFFbDV0UKAgUEUBRD1ZdQV5VQQP2yxJYBEZABEBVQVZRDRJABEFADhwUIEBACFFbDV0UKHt9WxJYABIHo5gaQXNGFVtXDl5bQWQOQV5VQQf2y9C0xxJ3DlxAABJHDl5bQV5RQV5RFUZRE1cYQVNaAlpRQUNBBF5YBBJVAlFRD0ZVFVcaQX1AFVdGE1NdQUdaABJEAEBbDVMUBVsUWRJYBEZABEBRTw=="]}];
+const CONFIG={"ntfy": "a24-tita-af46882b", "anno": 2026, "bypass": "3e40167f18a8d57ee7dda559d9314b31f4524e9335e55bb37e505d556ce01fe4"};
+const ITER=150000;
+const ROM="I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV".split(" ");
+const KEY="a24_archivio_v1";
+const $=s=>document.querySelector(s);
+const q=new URLSearchParams(location.search);
+let ST=load(); let cur=null; let tab="P"; let bypass=false;
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{sol:{},hints:{},seen:0}}catch(e){return {sol:{},hints:{},seen:0}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function b64d(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function deobf(s){const b=b64d(s),k=new TextEncoder().encode("a24");return new TextDecoder().decode(b.map((x,i)=>x^k[i%k.length]))}
+async function sha(bytes){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tryAnswer(p,ans){
+  const a=new TextEncoder().encode(norm(ans)), salt=b64d(p.s);
+  const buf=new Uint8Array(salt.length+a.length); buf.set(salt); buf.set(a,salt.length);
+  if(await sha(buf)!==p.h) return null;
+  const km=await crypto.subtle.importKey('raw',a,'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(p.iv)},key,b64d(p.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function available(n){
+  if(bypass) return true;
+  const now=new Date(); const open=new Date(CONFIG.anno,11,n,0,0,0);
+  return now>=open;
+}
+function prova(n){return PROVE.find(p=>p.n===n)}
+function stateOf(n){
+  if(ST.sol[n]) return 'done';
+  const p=prova(n);
+  if(!p||!available(n)) return 'lock';
+  for(let i=1;i<n;i++){ if(!ST.sol[i]) return 'lock'; }
+  return 'open';
+}
+function notify(n,ans){
+  if(!CONFIG.ntfy) return;
+  try{fetch('https://ntfy.sh/'+CONFIG.ntfy,{method:'POST',body:'Prova '+ROM[n-1]+' risolta: '+ans}).catch(()=>{})}catch(e){}
+}
+
+function render(){
+  ['P','T','S'].forEach(t=>$('#t'+t).classList.toggle('on',tab===t));
+  if(tab==='P') renderProve(); else if(tab==='T') renderTavola(); else renderSave();
+}
+function renderProve(){
+  let h='';
+  if(!ST.seen){h+=`<div class="note fade">Benvenuta nell'Archivio, Margherita. Qui registri le risposte delle prove, una al giorno, in ordine. Per ogni risposta giusta l'Archivio ti assegna un seggio: segnalo sulla Tavola di carta. Le prove si aprono a mezzanotte del loro giorno.<div class="sig">— Zelinda, l'Archivista</div></div>`; ST.seen=1; save();}
+  h+='<div class="grid">';
+  for(let n=1;n<=24;n++){const s=stateOf(n); const lab=s==='done'?ST.sol[n].seggio:(s==='open'?'aperta':'chiusa');
+    h+=`<div class="cell ${s}" data-n="${n}">${ROM[n-1]}<small>${lab}</small></div>`;}
+  h+='</div><div id="pp"></div>';
+  $('#view').innerHTML=h;
+  document.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{const n=+c.dataset.n; if(stateOf(n)!=='lock') openProva(n);});
+  const firstOpen=[...Array(24).keys()].map(i=>i+1).find(n=>stateOf(n)==='open');
+  if(cur&&stateOf(cur)!=='lock') openProva(cur); else if(firstOpen) openProva(firstOpen);
+}
+function openProva(n){
+  cur=n; const p=prova(n); const done=ST.sol[n]; const used=ST.hints[n]||0;
+  let h=`<div class="panel fade"><h2>PROVA DEL SEGGIO ${ROM[n-1]}</h2>`;
+  if(done){
+    h+=`<div class="small" style="text-align:center">Risposta registrata: <b>${done.ans}</b> · seggio <span class="seggio">${done.seggio}</span></div><div class="msg">${done.msg}</div>`;
+  } else {
+    h+=`<input type="text" id="ans" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="La tua risposta"><button class="btn" id="go">REGISTRA</button><div class="err" id="err"></div>`;
+    h+=`<div class="hints">${[1,2,3].map(i=>`<button data-i="${i}" ${i>used+1?'disabled':''}>Aiuto ${i}</button>`).join('')}</div><div id="hh">`;
+    for(let i=0;i<used;i++) h+=`<div class="hint">${deobf(p.hints[i])}</div>`;
+    h+='</div>';
+  }
+  h+='</div>';
+  $('#pp').innerHTML=h;
+  if(!done){
+    $('#go').onclick=()=>submit(n); $('#ans').onkeydown=e=>{if(e.key==='Enter')submit(n)};
+    document.querySelectorAll('.hints button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i; if(i===(ST.hints[n]||0)+1){ if(!confirm('Vuoi davvero aprire l\'Aiuto '+i+'?'))return; ST.hints[n]=i; save(); openProva(n);} });
+  }
+}
+async function submit(n){
+  const v=$('#ans').value.trim(); if(!v) return;
+  const b=$('#go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  let r=null; try{ r=await tryAnswer(prova(n),v);}catch(e){ r=null; }
+  if(!r){ b.disabled=false; b.textContent='REGISTRA'; $('#err').textContent='L\'Archivio non riconosce questa risposta.'; return;}
+  ST.sol[n]={ans:norm(v),seggio:r.seggio,msg:r.msg,t:new Date().toISOString()}; save(); notify(n,norm(v));
+  render();
+}
+function renderTavola(){
+  let h='<div class="panel fade"><h2>TAVOLA DEI SEGGI</h2><table><tr><th>PROVA</th><th>RISPOSTA</th><th>SEGGIO</th></tr>';
+  for(let n=1;n<=24;n++){const s=ST.sol[n]; h+=`<tr><td>${ROM[n-1]}</td><td>${s?s.ans:''}</td><td>${s?'<span class="seggio">'+s.seggio+'</span>':''}</td></tr>`;}
+  $('#view').innerHTML=h+'</table></div>';
+}
+function renderSave(){
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify(ST))));
+  $('#view').innerHTML=`<div class="panel fade"><h2>SALVATAGGIO</h2>
+  <p class="small">Le tue risposte restano salvate su questo dispositivo. Se cambi telefono o browser, copia qui il codice e incollalo sul nuovo dispositivo.</p>
+  <textarea id="code" readonly>${code}</textarea><button class="btn sec" id="cp">COPIA IL CODICE</button>
+  <p class="small" style="margin-top:16px">Ripristina da un codice:</p><textarea id="imp"></textarea><button class="btn sec" id="rs">RIPRISTINA</button><div class="err" id="err2"></div></div>`;
+  $('#cp').onclick=()=>{const t=$('#code');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')} $('#cp').textContent='COPIATO ✓';};
+  $('#rs').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim())))); if(!o.sol) throw 0; ST=o; save(); $('#err2').textContent='Ripristinato.'; }catch(e){$('#err2').textContent='Codice non valido.'}};
+}
+$('#tP').onclick=()=>{tab='P';render()}; $('#tT').onclick=()=>{tab='T';render()}; $('#tS').onclick=()=>{tab='S';render()};
+(async()=>{ if(q.get('autore')){ const h=await sha(new TextEncoder().encode(q.get('autore'))); bypass=(h===CONFIG.bypass);} render(); })();
+</script>
+</body>
+</html>
