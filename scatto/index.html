@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scatto · @cacciatore.di.misteri</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#fafafa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#222}
+.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e5e5;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;background:linear-gradient(90deg,#ff6a3d,#e0245e,#7a3cff);-webkit-background-clip:text;color:transparent}
+.wrap{max-width:560px;margin:0 auto}
+.prof{background:#fff;padding:18px 16px;border-bottom:1px solid #eee}
+.ph{display:flex;gap:18px;align-items:center}
+.av{width:86px;height:86px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ff6a3d,#e0245e,#7a3cff);flex:none}
+.av img,.av div{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#ddd}
+.st{display:flex;gap:18px;text-align:center;font-size:13px} .st b{display:block;font-size:17px}
+.name{font-weight:700;margin-top:12px} .bio{font-size:14px;line-height:1.45;margin-top:4px;white-space:pre-line}
+.btn{margin-top:12px;display:flex;gap:8px} .btn span{flex:1;text-align:center;background:#efefef;border-radius:8px;padding:7px;font-weight:600;font-size:14px}
+.btn span.f{background:#3a7bfd;color:#fff}
+.post{background:#fff;border-bottom:1px solid #e5e5e5;margin-bottom:10px}
+.ph2{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;font-size:14px}
+.ph2 .mini{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#ddd}
+.loc{font-weight:400;font-size:12px;color:#666}
+.pic{width:100%;height:auto;max-height:80vh;object-fit:contain;display:block;background:#111}
+.ph-fallback{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:#ddd;background:linear-gradient(160deg,#1d2330,#3b2f2a);font-style:italic;font-size:15px;line-height:1.5}
+.act{padding:8px 12px 0;font-size:22px;letter-spacing:10px} .likes{padding:2px 12px;font-weight:700;font-size:14px}
+.txt{padding:4px 12px;font-size:14px;line-height:1.45} .txt b{margin-right:5px}
+.com{padding:2px 12px;font-size:14px;line-height:1.4} .com b{margin-right:5px}
+.date{padding:6px 12px 12px;font-size:11px;color:#999;text-transform:uppercase;letter-spacing:.4px}
+.none{padding:40px;text-align:center;color:#888}
+.tag{color:#2a5db0}
+</style></head><body>
+<div class="top"><span class="logo">Scatto</span><span style="font-size:20px">♡ ✉</span></div>
+<div class="wrap">
+<div class="prof"><div class="ph"><div class="av"><img src="img/profilo.jpg" onerror="this.outerHTML='<div></div>'"></div>
+<div class="st"><div><b id="np">0</b>post</div><div><b>48,3k</b>follower</div><div><b>312</b>seguiti</div></div></div>
+<div class="name">Il Cacciatore di Misteri 🔦</div>
+<div class="bio">Dylan · caccio misteri in giro per l'Italia
+👻 castelli · 🗝️ tesori · 🐟 laghi
+📍 Ora: Castiglione del Lago — il TESORO di Ascanio</div>
+<div class="btn"><span class="f">Segui</span><span>Messaggio</span></div></div>
+<div id="feed"></div></div>
+<script>
+const POSTS=[{"d": 9, "img": "p07.jpg", "alt": "Selfie del Cacciatore di Misteri davanti alla Rocca del Leone al tramonto, cappellino e torcia in mano", "likes": 2841, "txt": "Castiglione del Lago. 🏰 La leggenda dice che qui, nel Cinquecento, il marchese Ascanio della Corgna nascose un TESORO. Nessuno l'ha mai trovato. Fino a ora. 🔦🗝️ #cacciatoredimisteri #tesorodiascanio", "c": [["castiglionese.doc", "Il vero tesoro è trovare parcheggio in centro a dicembre."], ["lina_dal_lago", "Ma tu sei quello del video sul mostro del lago di Bolsena?? 😂"], ["cacciatore.di.misteri", "@lina_dal_lago non era un mostro, era una carpa ENORME. Comunque sì."], ["nonna_pina_53", "Bel ragazzo. Mangia di più."]]}, {"d": 9, "img": "p08.jpg", "alt": "Il grande albero di Natale illuminato sopra la rotonda, sotto le mura, all'imbrunire", "likes": 3307, "txt": "Ecco il famoso albero di Castiglione 🎄 Bello eh. Però… non doveva essere sul lago? 🤔 Coincidenza? Non credo. #tesorodiascanio", "c": [["castiglionese.doc", "Quella è la rotonda dell'Avis. Il lago è quella cosa grande e bagnata lì dietro."], ["marco.pesca", "Fratello, l'albero vero sta sull'acqua. Girati 😂"], ["cacciatore.di.misteri", "@marco.pesca lo sapevo. Era un test per vedere chi mi segue davvero 🧠"], ["nonna_pina_53", "In centro hanno messo tre lampadine e un fiocco. Almeno la rotonda si vede."], ["castiglionese.doc", "Il resto del paese è un black-out con le ambizioni."]]}, {"d": 10, "img": "p09.jpg", "alt": "Tavolino di un bar sul lungolago, un bicchiere di tè freddo con il ghiaccio, il lago grigio sullo sfondo", "likes": 1988, "txt": "Ho intervistato un signore al bar del lungolago. Gli ho chiesto del tesoro. Mi ha detto che sotto il borgo ci sono «le cantine dei matti», poi ha ordinato un tè freddo. A dicembre. 🧊 Il mistero si infittisce. #tesorodiascanio", "c": [["castiglionese.doc", "Era Roberto. Lascialo stare, Roberto è un'istituzione."], ["lina_dal_lago", "Le cantine dei matti 😂 mio nonno ci teneva il vino"], ["cacciatore.di.misteri", "@lina_dal_lago tuo nonno dove le aveva le cantine? Ti scrivo in privato"]]}, {"d": 10, "img": "p10.jpg", "alt": "Foto notturna sgranata dell'albero sul lago: alcune lampadine sono spente, cerchiate in rosso", "likes": 6214, "txt": "Trovato l'albero VERO (sul lago, come dicevo io). 🚨 SCOPERTA 🚨 Da qualche notte, sull'albero del lago, le lampadine si spengono UNA ALLA VOLTA, e un pescatore giura di aver visto una barchetta nel buio. Un codice? Un segnale? Il tesoro di Ascanio comunica?! Le ho fotografate tutte. Ci lavoro stanotte. 🧠🔦", "c": [["camilla.in.corsia", "Si chiamano lampadine bruciate. Succede. Come ai neuroni."], ["cacciatore.di.misteri", "@camilla.in.corsia tu non capisci la vibe del mistero"], ["camilla.in.corsia", "Io capisco la vibe della cefalea. Ce l'ho da quando ho visto il tuo video."], ["nonna_pina_53", "È il Comune che risparmia anche sulla corrente."], ["marco.pesca", "la barchetta era del Gigi? 👀"]]}, {"d": 11, "img": "p11.jpg", "alt": "Un enorme mazzo di vecchie chiavi di ferro appoggiato su un muretto di pietra", "likes": 4120, "txt": "Oggi un signore anziano con un mazzo di chiavi ENORME mi ha guardato e mi ha detto: «SE NE VADA». Non so come, ma si sentiva che era in maiuscolo. Più mi dicono di andarmene, più resto. 💪 #nonmollo", "c": [["castiglionese.doc", "Sandro! Leggenda vivente."], ["camilla.in.corsia", "Se resti, almeno cambia cappellino."], ["lina_dal_lago", "ma il tesoro quando lo trovi?"], ["cacciatore.di.misteri", "@lina_dal_lago presto. Prestissimo. Ho una pista 👀"]]}, {"d": 12, "img": "p12.jpg", "alt": "Una vecchia grata di ferro arrugginita tra le canne, in riva al lago, illuminata da una torcia", "likes": 8930, "txt": "Ho trovato una grata in riva al lago, nascosta dietro le canne. Da dietro esce aria fredda. 👀 Domani notte torno con la torcia grande e la fune. #tesorodiascanio #ciamoquasi", "c": [["camilla.in.corsia", "Da dietro le grate esce sempre aria fredda. Si chiama dicembre."], ["marco.pesca", "Non ci andare di notte, lì l'acqua è alta e il fondo è melma"], ["cacciatore.di.misteri", "@marco.pesca il mistero non ha paura della melma 🌊"], ["nonna_pina_53", "Mettiti la canottiera."]]}]; const CFG={"anno": 2026, "bypass": "3e40167f18a8d57ee7dda559d9314b31f4524e9335e55bb37e505d556ce01fe4"};
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function today(){const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return f}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/@([a-z0-9._]+)/g,'<span class="tag">@$1</span>').replace(/#([a-zA-Z0-9]+)/g,'<span class="tag">#$1</span>')}
+(async()=>{
+ const q=new URLSearchParams(location.search).get('autore'); const all=q && (await sha(q))===CFG.bypass;
+ const t=today(); const vis=POSTS.filter(p=>all || t>=`${CFG.anno}-12-${String(p.d).padStart(2,'0')}`).reverse();
+ document.getElementById('np').textContent=vis.length+47;
+ const feed=document.getElementById('feed');
+ if(!vis.length){feed.innerHTML='<div class="none">Nessun post.</div>';return}
+ feed.innerHTML=vis.map(p=>`<div class="post"><div class="ph2"><img class="mini" src="img/profilo.jpg" onerror="this.style.visibility='hidden'"><div>cacciatore.di.misteri<div class="loc">Castiglione del Lago</div></div></div>
+ <img class="pic" src="img/${p.img}" onerror="this.outerHTML='<div class=&quot;ph-fallback&quot;>📷 ${p.alt.replace(/'/g,'’')}</div>'">
+ <div class="act">♡ 💬 ↗</div><div class="likes">${p.likes.toLocaleString('it-IT')} Mi piace</div>
+ <div class="txt"><b>cacciatore.di.misteri</b>${esc(p.txt)}</div>
+ ${p.c.map(c=>`<div class="com"><b>${c[0]}</b>${esc(c[1])}</div>`).join('')}
+ <div class="date">${p.d} dicembre</div></div>`).join('');
+})();
+</script></body></html>
